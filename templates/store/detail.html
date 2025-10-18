@@ -1,0 +1,21 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-fluid rounded">
+        {% else %}
+        <div class="alert alert-secondary">Sin imagen</div>
+        {% endif %}
+    </div>
+    <div class="col-md-6">
+        <h1>{{ product.name }}</h1>
+        <p class="text-muted">Categoría: {{ product.category.name }}</p>
+        <h3 class="text-success">${{ product.price }}</h3>
+        <p><strong>Stock:</strong> {{ product.stock }}</p>
+        <p>{{ product.description }}</p>
+        <a href="/" class="btn btn-outline-light">Volver</a>
+    </div>
+</div>
+{% endblock %}
